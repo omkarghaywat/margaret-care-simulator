@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f3ed" />
+  <meta name="description" content="A fictional, privacy-first communication practice simulator." />
+  <title>Margaret — Care Conversation Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Margaret practice home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>kindred<span class="brand-dot">.</span></span>
+        <span class="brand-divider"></span>
+        <span class="brand-sub">CARE PRACTICE</span>
+      </a>
+      <div class="topbar-right">
+        <span class="privacy-label"><span class="privacy-dot"></span> Private practice session</span>
+        <button class="icon-button" id="helpButton" type="button" aria-label="About this simulation" title="About this simulation">?</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome-view" id="welcomeView">
+        <div class="welcome-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> COMMUNICATION SIMULATOR <span class="eyebrow-line"></span></div>
+          <h1>Good care begins<br>with <em>being heard.</em></h1>
+          <p class="welcome-lead">Practise a sensitive conversation with Margaret, an 82-year-old resident who feels unsure about having a shower today.</p>
+          <div class="welcome-details">
+            <div class="detail-item"><span class="detail-icon">◷</span><span><strong>5–7 minutes</strong><small>Suggested practice time</small></span></div>
+            <div class="detail-item"><span class="detail-icon">◎</span><span><strong>Voice or text</strong><small>Use your microphone or type</small></span></div>
+            <div class="detail-item"><span class="detail-icon">✳</span><span><strong>Reflective feedback</strong><small>Communication · Consent · Dignity</small></span></div>
+          </div>
+          <button class="primary-button start-button" id="startButton" type="button">Start practice <span aria-hidden="true">→</span></button>
+          <p class="welcome-footnote"><span>✦</span> Fictional scenario. No real resident or student data is used.</p>
+        </div>
+        <div class="welcome-art" aria-label="Illustration of Margaret sitting in a comfortable armchair">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-sun"></div>
+          <div class="art-window"><div class="window-pane"></div><div class="window-plant"><i></i><i></i><i></i><b></b></div></div>
+          <div class="art-floor"></div>
+          <div class="art-chair"><div class="chair-back"></div><div class="chair-seat"></div><div class="chair-arm left"></div><div class="chair-arm right"></div><div class="chair-leg left"></div><div class="chair-leg right"></div></div>
+          <div class="person">
+            <div class="person-hair"></div><div class="person-head"><div class="person-ear"></div><div class="person-face"><i class="eye left"></i><i class="eye right"></i><i class="nose"></i><i class="mouth"></i></div></div>
+            <div class="person-neck"></div><div class="person-body"><div class="cardigan"></div><div class="blouse"></div><div class="person-arm"></div></div>
+            <div class="person-lap"></div>
+          </div>
+          <div class="art-table"><div class="table-top"></div><div class="table-leg"></div><div class="tea-cup"><span></span></div></div>
+          <div class="art-caption"><span class="caption-avatar">M</span><span><strong>Margaret, 82</strong><small>A little hesitant today</small></span><span class="caption-sparkle">✳</span></div>
+        </div>
+      </section>
+
+      <section class="practice-view hidden" id="practiceView">
+        <div class="practice-heading">
+          <div>
+            <div class="eyebrow left-eyebrow"><span class="live-dot"></span> LIVE PRACTICE</div>
+            <h2>Your conversation with Margaret</h2>
+            <p>Take your time. Listen first, then respond.</p>
+          </div>
+          <div class="session-actions">
+            <button class="voice-toggle active" id="voiceToggle" type="button" aria-pressed="true"><span class="voice-toggle-icon">♫</span><span id="voiceToggleLabel">Voice replies on</span></button>
+            <button class="end-button" id="pauseButton" type="button">Pause</button>
+            <button class="end-button" id="endButton" type="button">Finish &amp; view feedback <span>↗</span></button>
+          </div>
+        </div>
+
+        <div class="practice-grid">
+          <aside class="resident-panel">
+            <div class="resident-photo-wrap">
+              <div class="resident-photo" aria-label="Illustrated portrait of Margaret">
+                <div class="portrait-hair"></div><div class="portrait-neck"></div><div class="portrait-face"><i class="p-eye left"></i><i class="p-eye right"></i><i class="p-nose"></i><i class="p-smile"></i></div><div class="portrait-body"></div><div class="portrait-collar"></div>
+              </div>
+              <span class="online-indicator" title="Simulation active"></span>
+            </div>
+            <div class="resident-name-row"><div><h3>Margaret</h3><p>82 years old · Resident</p></div><span class="status-pill" id="residentStatus">A little hesitant</span></div>
+            <div class="resident-bio">Margaret has mild memory loss. She may repeat herself or need a moment to process what you say.</div>
+            <div class="panel-rule"></div>
+            <div class="resident-section-title">WHAT MATTERS TO HER</div>
+            <div class="resident-value"><span class="value-icon">☼</span><span><strong>Feeling warm</strong><small>She worries about getting cold.</small></span></div>
+            <div class="resident-value"><span class="value-icon">♡</span><span><strong>Privacy and choice</strong><small>She values modesty and control.</small></span></div>
+            <div class="resident-value"><span class="value-icon">◷</span><span><strong>Time to decide</strong><small>She does not want to be rushed.</small></span></div>
+            <div class="panel-rule"></div>
+            <div class="memory-heading"><span class="memory-icon">✳</span><span><strong>Conversation memory</strong><small>Details Margaret may refer back to</small></span></div>
+            <div class="memory-list" id="memoryList"><span class="memory-empty">Nothing remembered yet. Keep talking.</span></div>
+            <div class="privacy-mini"><span>◉</span> Not saved by this app. Your browser may send voice audio to its speech service.</div>
+          </aside>
+
+          <section class="conversation-panel" aria-label="Conversation with Margaret">
+            <div class="conversation-topline"><span><span class="chat-indicator"></span> Conversation</span><span id="turnCounter">0 student turns</span></div>
+            <div class="chat-scroll" id="chatScroll" aria-live="polite" aria-relevant="additions">
+              <div class="day-divider"><span>BEGINNING OF CONVERSATION</span></div>
+            </div>
+            <div class="distress-banner hidden" id="distressBanner" role="alert">
+              <div class="distress-symbol">!</div><div><strong>Simulation paused — please check in with your trainer.</strong><p>The roleplay has stopped. Your wellbeing comes first. Talk with your trainer before continuing.</p></div>
+            </div>
+            <p class="composer-hint">Finding this hard? Press Pause and talk to your trainer. Tele-MANAS 14416 · Emergency 112.</p>
+            <div class="composer-area" id="composerArea">
+              <div class="composer-hint" id="composerHint">You can speak naturally or type your response below.</div>
+              <form class="composer" id="chatForm">
+                <textarea id="messageInput" rows="1" maxlength="2000" placeholder="Talk to Margaret…" aria-label="Your message to Margaret"></textarea>
+                <div class="composer-tools">
+                  <button class="mic-button" id="micButton" type="button" title="Speak your message" aria-label="Start voice input"><span class="mic-glyph">🎤</span></button>
+                  <button class="send-button" id="sendButton" type="submit" aria-label="Send message"><span>Send</span><span class="send-arrow">↑</span></button>
+                </div>
+              </form>
+              <div class="voice-status" id="voiceStatus" aria-live="polite"><span class="voice-status-dot"></span><span id="voiceStatusText">Microphone ready when you are</span><span class="keyboard-hint">Enter to send · Shift + Enter for a new line</span></div>
+            </div>
+            <div class="session-paused-actions hidden" id="pausedActions"><div class="paused-copy">Take a moment away from the simulation.</div><button class="primary-button" id="finishPausedButton" type="button">Finish and view feedback <span>→</span></button></div>
+          </section>
+        </div>
+        <div class="practice-footer"><span>REMEMBER: A respectful conversation does not guarantee consent.</span><span>Educational practice only · Not a clinical assessment</span></div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>kindred<span class="brand-dot">.</span> <span class="footer-divider">/</span> A safer space to practise care.</span><span>Designed for learning · Fictional scenario</span></footer>
+  </div>
+
+  <div class="modal-backdrop hidden" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-card about-card"><button class="modal-close" data-close="aboutModal" aria-label="Close">×</button><div class="modal-kicker">A NOTE BEFORE YOU BEGIN</div><h2 id="aboutTitle">Practise with care.</h2><p>Margaret is a fictional 82-year-old resident with mild memory loss. This prototype is designed to help students practise calm, respectful communication around personal care.</p><div class="about-points"><div><b>01</b><span>Speak with Margaret, not over her.</span></div><div><b>02</b><span>Ask permission and offer real choices.</span></div><div><b>03</b><span>Accept a refusal. Do not pressure her.</span></div><div><b>04</b><span>If you feel genuinely distressed, the simulation pauses and directs you to a trainer.</span></div></div><p class="modal-small">Voice features depend on your browser. Chrome or Edge on desktop is recommended. Text input is always available.</p><button class="primary-button modal-done" data-close="aboutModal" type="button">Got it</button></div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+    <div class="modal-card feedback-card">
+      <div class="feedback-top"><div><div class="modal-kicker">SESSION COMPLETE</div><h2 id="feedbackTitle">A moment to reflect.</h2><p id="feedbackSummary">Here's what your conversation showed.</p></div><div class="feedback-seal">✳</div></div>
+      <div class="domain-feedback" id="domainFeedback" aria-label="Feedback on communication, consent and dignity"></div>
+      <div class="score-grid" id="scoreGrid"></div>
+      <div class="feedback-columns"><div><h3><span class="positive-mark">✓</span> What went well</h3><ul id="strengthList"></ul></div><div><h3><span class="growth-mark">↗</span> To keep practising</h3><ul id="improvementList"></ul></div></div>
+      <p class="feedback-note" id="feedbackNote">These are reflection prompts, not a clinical measure.</p>
+      <div class="feedback-actions"><button class="secondary-button" id="closeFeedbackButton" type="button">Close</button><button class="primary-button" id="newSessionButton" type="button">Start a new practice <span>→</span></button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
